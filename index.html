@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>FluentUI Blazor 全覽｜微軟官方 Blazor 元件庫完整教學</title>
+<style>
+:root{
+--bg:#f3f6fb;--panel:#ffffff;--panel2:#eef4fc;--ink:#17233b;--muted:#5b6b86;--line:#d7e2f0;
+--brand:#0f6cbd;--brand2:#115ea3;--brandSoft:#e5f1fb;--accent:#8764b8;--green:#107c41;--amber:#b45309;--red:#c50f1f;
+--radius:14px;--shadow:0 8px 28px rgba(15,60,110,.10);
+}
+@media (prefers-color-scheme:dark){
+:root{--bg:#0d1522;--panel:#162133;--panel2:#1b2a42;--ink:#eaf1fb;--muted:#a9bad2;--line:#2a3d5c;--brand:#4da3e8;--brand2:#79b8ef;--brandSoft:#173453;--shadow:0 8px 28px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--brand)}
+button,input,select,textarea{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 70px}
+.hero{margin:18px 0 14px;padding:34px 28px;border-radius:22px;color:#fff;background:linear-gradient(125deg,#0b3d6e 0%,#0f6cbd 52%,#8764b8 115%);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero h1{margin:0 0 8px;font-size:clamp(30px,5.4vw,52px);line-height:1.15;letter-spacing:.5px}
+.hero p{max-width:780px;margin:6px 0;font-size:17px;opacity:.96}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.badges span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:13.5px}
+.heroBtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+.heroBtns a{display:inline-flex;align-items:center;min-height:42px;padding:8px 18px;border-radius:8px;background:#fff;color:#0b4f8a;font-weight:700;text-decoration:none}
+.heroBtns a.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+nav.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+nav.chips a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600}
+nav.chips a:hover{border-color:var(--brand);color:var(--brand)}
+section{margin-top:34px}
+h2{font-size:clamp(23px,3.6vw,32px);margin:0 0 6px;line-height:1.3}
+h2 .no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;font-size:17px;vertical-align:-6px;margin-right:8px}
+.lead{color:var(--muted);margin:4px 0 16px;max-width:900px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.hero{padding:26px 20px}}
+.stat{text-align:center;padding:18px 10px}
+.stat b{display:block;font-size:30px;color:var(--brand);line-height:1.2}
+.stat span{color:var(--muted);font-size:14px}
+.mnemonic{background:linear-gradient(120deg,var(--brandSoft),var(--panel2));border:1.5px dashed var(--brand);border-radius:var(--radius);padding:14px 18px;margin:14px 0}
+.mnemonic b{color:var(--brand2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--brandSoft)}
+.tblWrap{overflow-x:auto;border-radius:var(--radius)}
+@media(max-width:640px){table{font-size:14px}th,td{padding:8px}}
+pre{background:#0d1b2e;color:#d6e8fa;border-radius:10px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:10px 0}
+code{font-family:Consolas,"Cascadia Code",monospace}
+p code,li code,td code{background:var(--brandSoft);padding:1px 6px;border-radius:5px;font-size:.92em}
+ul.tight li{margin:5px 0}
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{flex:0 0 36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+.step h3{margin:2px 0 4px;font-size:17px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 16px;font-weight:600}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand2)}
+.btn.subtle{border-color:transparent;background:transparent;color:var(--brand)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.toolbar input[type=search],.toolbar select{min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:8px 12px}
+.toolbar input[type=search]{flex:1;min-width:180px}
+.catBtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 15px;font-weight:600}
+.catBtn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.compGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.compGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.compGrid{grid-template-columns:1fr}}
+.comp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.comp h3{margin:0;font-size:16.5px;color:var(--brand2);word-break:break-all}
+.comp .cat{font-size:12.5px;color:var(--muted)}
+.comp p{margin:0;font-size:14.5px;flex:1}
+.comp .kou{font-size:13.5px;background:var(--panel2);border-radius:8px;padding:7px 10px}
+.comp details summary{cursor:pointer;color:var(--brand);font-weight:600;min-height:36px;display:flex;align-items:center}
+.comp pre{font-size:12.5px}
+.demoBox{border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--panel2)}
+.field{margin:12px 0}
+.field label{display:block;font-weight:600;margin-bottom:5px;font-size:14.5px}
+.field input,.field select,.field textarea{width:100%;min-height:42px;border:1px solid var(--line);border-bottom:2px solid var(--muted);border-radius:6px 6px 0 0;background:var(--panel);color:var(--ink);padding:9px 12px}
+.field input:focus,.field select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.err{color:var(--red);font-size:13.5px;min-height:20px}
+.switchRow{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
+.sw{width:52px;height:28px;border-radius:999px;border:1.5px solid var(--muted);background:var(--panel);position:relative;padding:0;min-height:28px}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:.2s}
+.sw[aria-checked=true]{background:var(--brand);border-color:var(--brand)}
+.sw[aria-checked=true]:after{left:26px;background:#fff}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--brand)}
+.stars button{background:none;border:0;font-size:30px;color:#c8c8c8;padding:2px 4px;min-height:40px}
+.stars button.on{color:#f7b500}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.ringWrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.25);padding:14px 18px;max-width:min(360px,calc(100vw - 32px));display:none}
+.toast.show{display:block}
+.dialogBack{position:fixed;inset:0;background:rgba(10,20,40,.5);z-index:55;display:none;place-items:center;padding:18px}
+.dialogBack.show{display:grid}
+.dialog{background:var(--panel);border-radius:14px;padding:24px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.msgbar{border-radius:8px;padding:12px 16px;margin:10px 0;border:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.msgbar.info{background:var(--brandSoft)} .msgbar.ok{background:#e6f4ea;color:#0b4d26} .msgbar.warn{background:#fdf3e0;color:#7a4a00} .msgbar.err2{background:#fdecec;color:#7a0d16}
+@media(prefers-color-scheme:dark){.msgbar.ok{background:#12351f;color:#b7e4c6}.msgbar.warn{background:#3a2c0d;color:#f2d492}.msgbar.err2{background:#3d1418;color:#f3b7bd}}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;font-weight:600;color:var(--muted)}
+.tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
+.tabPanel{padding:16px 4px}
+details.acc{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+details.acc summary{padding:14px 16px;font-weight:700;cursor:pointer;min-height:44px}
+details.acc div{padding:0 16px 14px}
+.tree{list-style:none;padding-left:6px;margin:6px 0}
+.tree ul{list-style:none;padding-left:22px;border-left:1px dashed var(--line)}
+.tree li{margin:6px 0}
+.tree button{background:none;border:0;color:var(--ink);font-weight:600;padding:6px 8px;border-radius:6px;text-align:left}
+.tree button:hover{background:var(--brandSoft)}
+.badgeDemo{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;vertical-align:2px}
+.persona{display:flex;gap:12px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:0 0 48px}
+.quizQ{border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0;background:var(--panel)}
+.quizQ h3{margin:0 0 10px;font-size:16.5px}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 14px;border:1.5px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)}
+.opt.correct{border-color:var(--green);background:#e6f4ea;color:#0b4d26}
+.opt.wrong{border-color:var(--red);background:#fdecec;color:#7a0d16}
+@media(prefers-color-scheme:dark){.opt.correct{background:#12351f;color:#b7e4c6}.opt.wrong{background:#3d1418;color:#f3b7bd}}
+.explain{display:none;margin-top:10px;background:var(--panel2);border-radius:8px;padding:11px 14px;font-size:14.5px}
+.explain.show{display:block}
+.flash{perspective:800px;min-height:170px;cursor:pointer}
+.flashInner{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:170px}
+.flash.flipped .flashInner{transform:rotateY(180deg)}
+.flashFace{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flashFront{background:linear-gradient(130deg,var(--brand),var(--accent));color:#fff;font-size:20px;font-weight:800}
+.flashBack{background:var(--panel);border:1.5px solid var(--brand);transform:rotateY(180deg);font-size:15.5px}
+.mind{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.mind{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.mind{grid-template-columns:1fr}}
+.mindNode{border-radius:14px;padding:16px;color:#fff;min-height:150px}
+.mindNode h3{margin:0 0 6px;font-size:17px}
+.mindNode p{margin:4px 0;font-size:14px;opacity:.96}
+.mindNode .kou2{background:rgba(255,255,255,.2);border-radius:8px;padding:6px 10px;font-weight:700}
+.centerNode{text-align:center;background:var(--ink);color:var(--bg);border-radius:16px;padding:18px;margin-bottom:14px;font-size:19px;font-weight:800}
+.centerNode small{display:block;font-weight:500;font-size:14px;opacity:.85}
+svg.diagram{width:100%;height:auto;display:block}
+.swatchRow{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:46px;height:46px;border-radius:10px;border:3px solid transparent;padding:0}
+.swatch.on{border-color:var(--ink)}
+.previewCard{border-radius:var(--pvRadius,10px);border:1px solid var(--line);padding:20px;background:var(--pvBg,#fff);color:var(--pvInk,#17233b);transition:.25s}
+.previewBtn{background:var(--pvBrand,#0f6cbd);color:#fff;border:0;border-radius:calc(var(--pvRadius,10px) - 4px);padding:9px 20px;font-weight:700}
+.grid2>*,.grid3>*,.grid4>*,.compGrid>*,.mind>*{min-width:0}
+.card,.comp,.demoBox{min-width:0;max-width:100%}
+pre{max-width:100%}
+p,li,td,.checkItem,.comp p{overflow-wrap:anywhere}
+.tblWrap{max-width:100%}
+img,svg{max-width:100%}
+footer{margin-top:44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+.small{font-size:13.5px;color:var(--muted)}
+.checkItem{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;color:var(--ink)}
+.checkItem .box{flex:0 0 24px;height:24px;border:2px solid var(--muted);border-radius:6px;display:grid;place-items:center;font-weight:800;color:#fff}
+.checkItem.done .box{background:var(--green);border-color:var(--green)}
+.checkItem.done .txt{text-decoration:line-through;opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<h1>FluentUI Blazor 全覽</h1>
+<p>微軟官方出品的 Blazor 元件庫，讓你的 Blazor 網站長得跟 Microsoft 365、Windows 11 一樣專業。這一頁把安裝、架構、全部元件分類、心智圖口訣、可操作示範、面試問答與測驗一次做完整，自己讀、面試展示都用得上。</p>
+<div class="badges">
+<span>microsoft / fluentui-blazor</span><span>GitHub 約 4,900 星</span><span>NuGet：Microsoft.FluentUI.AspNetCore.Components</span><span>Fluent Design System</span><span>v5 已發布・v4 轉維護</span>
+</div>
+<div class="heroBtns">
+<a href="#catalog">看全部元件</a>
+<a class="ghost" href="#demos">操作示範台</a>
+<a class="ghost" href="https://github.com/microsoft/fluentui-blazor" target="_blank" rel="noopener">官方 GitHub</a>
+</div>
+</header>
+
+<nav class="chips" aria-label="章節導覽">
+<a href="#what">它是什麼</a><a href="#install">安裝五步</a><a href="#mindmap">心智圖口訣</a><a href="#catalog">元件全目錄</a><a href="#demos">示範台</a><a href="#codegen">程式碼產生器</a><a href="#compare">三大元件庫比較</a><a href="#interview">面試問答</a><a href="#quiz">測驗</a><a href="#flash">速記卡</a>
+</nav>
+
+<section id="what">
+<h2><span class="no">1</span>它是什麼：一句話講懂</h2>
+<p class="lead">Blazor 是微軟讓你用 C# 寫網頁前端的技術；FluentUI Blazor 是微軟官方幫 Blazor 準備好的一整套現成零件（按鈕、表格、選單、彈窗……），外觀統一是微軟 Fluent 設計語言。你不用自己刻 CSS 刻到天荒地老，拖零件、填參數，就有企業級介面。</p>
+<div class="grid4">
+<div class="card stat"><b>官方</b><span>微軟自家維護，非社群拼裝</span></div>
+<div class="card stat"><b>60+</b><span>元件，表單到資料格全包</span></div>
+<div class="card stat"><b>無障礙</b><span>鍵盤操作、ARIA 內建</span></div>
+<div class="card stat"><b>主題</b><span>深色模式、品牌色一鍵換</span></div>
+</div>
+<div class="mnemonic"><b>記憶口訣：</b>「微軟零件、Fluent 外皮、C# 驅動」——官方零件庫，穿 Fluent 設計外衣，全部用 C# 控制。</div>
+
+<div class="card">
+<h3 style="margin-top:0">架構圖：它到底怎麼運作</h3>
+<svg class="diagram" viewBox="0 0 900 300" role="img" aria-label="FluentUI Blazor 架構圖">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f6cbd"/></marker></defs>
+<rect x="20" y="105" width="190" height="90" rx="14" fill="#0f6cbd"/>
+<text x="115" y="142" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">你的 Blazor App</text>
+<text x="115" y="170" text-anchor="middle" fill="#dbeafe" font-size="14">.razor 頁面寫 C#</text>
+<rect x="275" y="105" width="220" height="90" rx="14" fill="#8764b8"/>
+<text x="385" y="142" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Fluent 元件</text>
+<text x="385" y="170" text-anchor="middle" fill="#eadcff" font-size="14">FluentButton / DataGrid…</text>
+<rect x="560" y="30" width="320" height="80" rx="14" fill="#107c41"/>
+<text x="720" y="64" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Fluent UI Web Components</text>
+<text x="720" y="90" text-anchor="middle" fill="#d3f2df" font-size="14">底層原生 Web 元件（JS 內含於套件）</text>
+<rect x="560" y="190" width="320" height="80" rx="14" fill="#b45309"/>
+<text x="720" y="224" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Design Tokens 主題變數</text>
+<text x="720" y="250" text-anchor="middle" fill="#ffe7c2" font-size="14">顏色・圓角・字體・深色模式</text>
+<line x1="212" y1="150" x2="270" y2="150" stroke="#0f6cbd" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="497" y1="128" x2="555" y2="82" stroke="#0f6cbd" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="497" y1="172" x2="555" y2="218" stroke="#0f6cbd" stroke-width="3" marker-end="url(#ar)"/>
+</svg>
+<ul class="tight">
+<li><b>你寫的是 C#：</b>在 .razor 裡放 <code>&lt;FluentButton&gt;</code>，事件用 <code>@onclick</code> 接 C# 方法，不用寫 JavaScript。</li>
+<li><b>底層是 Web Components：</b>元件庫包裝微軟 Fluent UI Web Components，JS 檔案內含在 NuGet 套件裡，不用去 CDN 抓、版本自動配對。</li>
+<li><b>主題靠 Design Tokens：</b>一組設計變數（品牌色、背景、圓角）統一控制全部元件，換主題不用逐個改。</li>
+<li><b>注意定位：</b>它是微軟開源專案，但官方文件明說「不是 ASP.NET Core 官方的一部分」，更新節奏獨立於 .NET 版本——面試被問到要答得出來。</li>
+</ul>
+</div>
+</section>
+
+<section id="install">
+<h2><span class="no">2</span>安裝五步：從零到第一顆按鈕</h2>
+<p class="lead">兩條路：用官方範本一鍵生專案（最快），或手動裝套件進現有專案。下面手動五步是面試必考流程，點每一項打勾練習記順序。</p>
+<div class="mnemonic"><b>記憶口訣：</b>「裝套件、引命名、掛樣式、註冊服務、放 Provider」——五步缺一，元件不是不顯示就是按了沒反應。</div>
+<div class="card">
+<div id="installChecks"></div>
+<p class="small" id="installProgress"></p>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="card">
+<h3 style="margin-top:0">路線 A：官方範本（推薦新手）</h3>
+<pre><code>dotnet new install Microsoft.FluentUI.AspNetCore.Templates
+dotnet new fluentblazor --name MyApplication
+# 獨立 WebAssembly 版：
+dotnet new fluentblazorwasm --name MyApplication</code></pre>
+<p>範本把套件、樣式、Provider 全部預先配好，開專案就能寫元件。</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">路線 B：手動安裝</h3>
+<pre><code>dotnet add package Microsoft.FluentUI.AspNetCore.Components
+# 圖示與表情是另外兩個套件（選用）
+dotnet add package Microsoft.FluentUI.AspNetCore.Components.Icons
+dotnet add package Microsoft.FluentUI.AspNetCore.Components.Emoji</code></pre>
+<pre><code>// Program.cs 註冊服務
+builder.Services.AddFluentUIComponents();</code></pre>
+<pre><code>@* _Imports.razor *@
+@using Microsoft.FluentUI.AspNetCore.Components
+@using Icons = Microsoft.FluentUI.AspNetCore.Components.Icons</code></pre>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3 style="margin-top:0">最容易踩的坑：Provider 沒放</h3>
+<p>對話框（Dialog）、通知（Toast）、提示（Tooltip）、訊息列（MessageBar）這類「服務型」元件，必須在主版面（MainLayout.razor）放對應的 Provider，服務才有地方把畫面畫出來。忘了放，程式不報錯、但按了什麼都不發生——這是新手第一名地雷。</p>
+<pre><code>@* MainLayout.razor（v4 寫法）*@
+&lt;FluentToastProvider /&gt;
+&lt;FluentDialogProvider /&gt;
+&lt;FluentMessageBarProvider /&gt;
+&lt;FluentTooltipProvider /&gt;
+&lt;FluentKeyCodeProvider /&gt;</code></pre>
+<p><b>v5 變化：</b>v5 把這些收成一個 <code>&lt;FluentProviders /&gt;</code>，且主題改走 CSS 變數、導覽元件改名（FluentNavMenu → FluentNav）、Toast/MessageBar 服務移除。v4 已停止支援、只收安全更新，新專案直接用 v5，舊專案升級要看官方 MigrationV5 遷移指南——這是「遷移」不是「按更新」。</p>
+</div>
+</section>
+
+<section id="mindmap">
+<h2><span class="no">3</span>整體心智圖：八大分類一次記住</h2>
+<p class="lead">60 多個元件不用背清單，記八個抽屜。看到需求先想「這是哪個抽屜」，元件名幾乎都是 Fluent + 英文直譯。</p>
+<div class="centerNode">FluentUI Blazor<small>口訣總綱：「版面導航按鈕表，資料回饋彈窗顯」——八抽屜，唸三遍就記住</small></div>
+<div class="mind">
+<div class="mindNode" style="background:#0f6cbd"><h3>① 版面 Layout</h3><p>Layout・Stack・Grid・Card・Splitter</p><p class="kou2">口訣：先搭骨架再放肉</p></div>
+<div class="mindNode" style="background:#115ea3"><h3>② 導航 Navigation</h3><p>NavMenu・Breadcrumb・Tabs・TreeView・Accordion</p><p class="kou2">口訣：路標、麵包屑、頁籤</p></div>
+<div class="mindNode" style="background:#8764b8"><h3>③ 按鈕 Buttons</h3><p>Button・Anchor・Menu・Toolbar・AppBar</p><p class="kou2">口訣：按下去要有事發生</p></div>
+<div class="mindNode" style="background:#5c2e91"><h3>④ 表單 Inputs</h3><p>TextField・Select・Checkbox・Switch・DatePicker・Autocomplete</p><p class="kou2">口訣：輸入、選擇、開關、日期</p></div>
+<div class="mindNode" style="background:#107c41"><h3>⑤ 資料 Data</h3><p>DataGrid・Paginator・SortableList・DragContainer</p><p class="kou2">口訣：表格排序分頁拖拉</p></div>
+<div class="mindNode" style="background:#0b6a0b"><h3>⑥ 回饋 Feedback</h3><p>Toast・MessageBar・Progress・Skeleton・Badge</p><p class="kou2">口訣：做了事要回話</p></div>
+<div class="mindNode" style="background:#b45309"><h3>⑦ 彈窗 Overlay</h3><p>Dialog・Tooltip・Popover・Overlay・Wizard</p><p class="kou2">口訣：跳出來、浮起來</p></div>
+<div class="mindNode" style="background:#c50f1f"><h3>⑧ 顯示 Display</h3><p>Persona・Icon・Emoji・Highlighter・DesignTheme</p><p class="kou2">口訣：人、圖、字、主題</p></div>
+</div>
+</section>
+
+<section id="catalog">
+<h2><span class="no">4</span>元件全目錄：搜尋、分類、看程式碼</h2>
+<p class="lead">下面是主要元件逐項清單（以 v4 命名為主，v5 改名處有標註）。搜尋框打關鍵字、點分類篩選、展開「程式碼」看最小範例。每張卡都有口訣。</p>
+<div class="toolbar">
+<input type="search" id="compSearch" placeholder="搜尋元件，例如 DataGrid、日期、彈窗…" aria-label="搜尋元件">
+<span class="small" id="compCount"></span>
+</div>
+<div class="toolbar" id="catBar" role="group" aria-label="分類篩選"></div>
+<div class="compGrid" id="compGrid"></div>
+<p class="small" id="compEmpty" style="display:none">找不到符合的元件，換個關鍵字試試。</p>
+</section>
+
+<section id="demos">
+<h2><span class="no">5</span>示範台：親手操作 Fluent 元件長相</h2>
+<p class="lead">以下用網頁技術重現 Fluent 元件的真實行為與外觀（正式開發時換成對應的 Fluent 元件標籤即可）。每個示範都能真的操作，不是圖片。</p>
+
+<div class="grid2">
+<div class="card">
+<h3 style="margin-top:0">示範 1｜主題自訂（DesignTheme / Design Tokens）</h3>
+<p class="small">換品牌色、深淺模式、圓角，右邊預覽即時變，下方同步產生 Razor 程式碼。</p>
+<div class="field"><label>品牌色</label>
+<div class="swatchRow" id="swatches">
+<button class="swatch on" data-color="#0f6cbd" style="background:#0f6cbd" aria-label="微軟藍"></button>
+<button class="swatch" data-color="#107c41" style="background:#107c41" aria-label="綠"></button>
+<button class="swatch" data-color="#8764b8" style="background:#8764b8" aria-label="紫"></button>
+<button class="swatch" data-color="#c50f1f" style="background:#c50f1f" aria-label="紅"></button>
+<button class="swatch" data-color="#b45309" style="background:#b45309" aria-label="橘"></button>
+</div></div>
+<div class="switchRow"><button class="sw" id="darkSw" role="switch" aria-checked="false" aria-label="深色模式"></button><span>深色模式（FluentDesignTheme Mode）</span></div>
+<div class="field"><label for="radiusRange">圓角大小：<span id="radiusVal">10</span>px</label>
+<input type="range" id="radiusRange" min="0" max="24" value="10"></div>
+<div class="previewCard" id="previewCard">
+<div class="persona"><div class="avatar">信</div><div><b>保證案件審查</b> <span class="badgeDemo" id="pvBadge">待審 3</span><br><span class="small">FluentCard + FluentPersona + FluentBadge</span></div></div>
+<p style="margin:12px 0">這張卡片的按鈕、徽章、圓角都跟著主題變數走——這就是 Design Tokens 的威力：改一處、全站換裝。</p>
+<button class="previewBtn" id="pvBtn">主要按鈕 FluentButton</button>
+<button class="btn subtle" type="button">次要按鈕</button>
+</div>
+<pre><code id="themeCode"></code></pre>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">示範 2｜表單驗證（TextField / Select / Switch / Rating）</h3>
+<p class="small">模擬信保案件申請表。故意留空送出，看 Fluent 驗證訊息怎麼跳；填好送出會跳 Toast。</p>
+<form id="demoForm" novalidate>
+<div class="field"><label for="fName">企業名稱 *</label><input id="fName" placeholder="例：三峽精密工業有限公司"><div class="err" id="eName"></div></div>
+<div class="field"><label for="fType">保證種類 *</label>
+<select id="fType"><option value="">— 請選擇 —</option><option>一般貸款保證</option><option>青年創業保證</option><option>火鳳凰婦女創業保證</option><option>批次保證</option></select>
+<div class="err" id="eType"></div></div>
+<div class="field"><label for="fAmt">申請金額（萬元）</label><input id="fAmt" type="number" min="0" placeholder="例：500"><div class="err" id="eAmt"></div></div>
+<div class="switchRow"><button class="sw" id="fUrgent" role="switch" aria-checked="false" aria-label="急件處理"></button><span>急件處理（FluentSwitch）</span></div>
+<div class="field"><label>服務滿意度（FluentRating）</label>
+<div class="stars" id="stars" role="radiogroup" aria-label="評分"></div></div>
+<div class="toolbar">
+<button class="btn primary" type="submit">送出申請</button>
+<button class="btn" type="button" id="formReset">清除</button>
+</div>
+<div id="formResult"></div>
+</form>
+</div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<h3 style="margin-top:0">示範 3｜FluentDataGrid：排序、搜尋、分頁</h3>
+<p class="small">企業後台最常用的元件。點欄位標題排序、打關鍵字篩選、用分頁器翻頁——跟正式 FluentDataGrid + FluentPaginator 行為一致。</p>
+<div class="toolbar">
+<input type="search" id="gridSearch" placeholder="搜尋企業名稱或狀態…" aria-label="搜尋案件">
+<label class="small">每頁
+<select id="gridPageSize" aria-label="每頁筆數"><option>5</option><option selected>8</option><option>12</option></select> 筆</label>
+</div>
+<div class="tblWrap"><table id="gridTable">
+<thead><tr>
+<th><button class="btn subtle" data-sort="id">案件編號 ↕</button></th>
+<th><button class="btn subtle" data-sort="name">企業名稱 ↕</button></th>
+<th><button class="btn subtle" data-sort="type">保證種類 ↕</button></th>
+<th><button class="btn subtle" data-sort="amt">金額(萬) ↕</button></th>
+<th><button class="btn subtle" data-sort="status">狀態 ↕</button></th>
+</tr></thead>
+<tbody id="gridBody"></tbody>
+</table></div>
+<div class="toolbar">
+<button class="btn" id="pgPrev">← 上一頁</button>
+<span id="pgInfo" class="small"></span>
+<button class="btn" id="pgNext">下一頁 →</button>
+</div>
+<pre><code>&lt;FluentDataGrid Items="@cases" Pagination="@pagination"&gt;
+    &lt;PropertyColumn Property="@(c =&gt; c.Id)" Sortable="true" /&gt;
+    &lt;PropertyColumn Property="@(c =&gt; c.Name)" Sortable="true" /&gt;
+    &lt;TemplateColumn Title="操作"&gt;
+        &lt;FluentButton Size="ButtonSize.Small"
+            OnClick="@(() =&gt; Edit(context))"&gt;編輯&lt;/FluentButton&gt;
+    &lt;/TemplateColumn&gt;
+&lt;/FluentDataGrid&gt;
+&lt;FluentPaginator State="@pagination" /&gt;</code></pre>
+</div>
+
+<div class="grid2" style="margin-top:16px">
+<div class="card">
+<h3 style="margin-top:0">示範 4｜Dialog / Toast / MessageBar</h3>
+<p class="small">三種回饋各有場合：Dialog 要使用者做決定、Toast 是不打擾的通知、MessageBar 是頁面內的狀態條。</p>
+<div class="toolbar">
+<button class="btn primary" id="openDialog">開啟 Dialog</button>
+<button class="btn" id="showToast">跳 Toast</button>
+<button class="btn" id="showMsg">顯示 MessageBar</button>
+</div>
+<div id="msgArea"></div>
+<div class="mnemonic"><b>口訣：</b>「大事彈窗、小事吐司、狀態橫條」——要確認用 Dialog，通知用 Toast，頁內狀態用 MessageBar。</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">示範 5｜Tabs / Accordion / TreeView</h3>
+<div class="tabs" role="tablist">
+<button class="on" data-tab="t1" role="tab">總覽</button>
+<button data-tab="t2" role="tab">文件</button>
+<button data-tab="t3" role="tab">紀錄</button>
+</div>
+<div class="tabPanel" id="t1">FluentTabs：同層內容切換，不跳頁。適合案件詳情分區。</div>
+<div class="tabPanel" id="t2" hidden>文件分頁：財報、營登、稅單上傳區（搭配 FluentInputFile）。</div>
+<div class="tabPanel" id="t3" hidden>紀錄分頁：審查歷程時間軸。</div>
+<details class="acc"><summary>FluentAccordion：什麼時候用？</summary><div>內容多但一次只看一塊時用，例如常見問題、進階設定摺疊。</div></details>
+<details class="acc"><summary>跟 Tabs 差在哪？</summary><div>Tabs 是平行切換；Accordion 是垂直展開收合，手機上更好用。</div></details>
+<ul class="tree">
+<li><button data-tree="組織架構（FluentTreeView）">▾ 總管理處</button>
+<ul>
+<li><button data-tree="業務處：保證申請受理">業務處</button></li>
+<li><button data-tree="審查處：案件審核與徵信">審查處</button>
+<ul><li><button data-tree="北部審查中心">北部中心</button></li><li><button data-tree="中部審查中心">中部中心</button></li></ul></li>
+<li><button data-tree="資訊處：系統開發維護">資訊處</button></li>
+</ul></li>
+</ul>
+<p class="small" id="treeInfo">點樹狀節點看說明（FluentTreeView 常用於組織圖、資料夾）。</p>
+</div>
+</div>
+
+<div class="grid2" style="margin-top:16px">
+<div class="card">
+<h3 style="margin-top:0">示範 6｜Progress / Slider / Skeleton</h3>
+<div class="field"><label for="progRange">審查進度（FluentSlider 控制 FluentProgress）</label>
+<input type="range" id="progRange" min="0" max="100" value="35"></div>
+<div class="progress"><i id="progBar" style="width:35%"></i></div>
+<p class="small">進度 <b id="progVal">35%</b>　<span id="progStage">階段：徵信查詢中</span></p>
+<div class="ringWrap">
+<svg width="84" height="84" viewBox="0 0 84 84" aria-label="環形進度">
+<circle cx="42" cy="42" r="34" fill="none" stroke="#d7e2f0" stroke-width="9"/>
+<circle id="ringArc" cx="42" cy="42" r="34" fill="none" stroke="#0f6cbd" stroke-width="9" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="138.8" transform="rotate(-90 42 42)"/>
+<text id="ringTxt" x="42" y="48" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">35%</text>
+</svg>
+<div><b>FluentProgressRing</b><br><span class="small">環形版，適合儀表板小卡片；不確定進度時用轉圈的 indeterminate 模式。</span></div>
+</div>
+<div class="toolbar"><button class="btn" id="skeletonBtn">模擬載入（Skeleton）</button></div>
+<div id="skeletonArea"></div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">示範 7｜導覽選單長相（NavMenu）</h3>
+<p class="small">企業後台左側選單的標準長相：群組可摺疊、目前頁高亮。點項目切換高亮。</p>
+<div class="demoBox" style="padding:10px">
+<div id="navDemo"></div>
+</div>
+<p class="small" id="navInfo">目前頁：儀表板</p>
+<pre><code>&lt;FluentNavMenu Title="主選單"&gt;
+    &lt;FluentNavLink Href="/" Icon="@(Icons.Regular.Size24.Home)"&gt;
+        儀表板&lt;/FluentNavLink&gt;
+    &lt;FluentNavGroup Title="保證業務"&gt;
+        &lt;FluentNavLink Href="/cases"&gt;案件管理&lt;/FluentNavLink&gt;
+    &lt;/FluentNavGroup&gt;
+&lt;/FluentNavMenu&gt;
+@* v5 改名：FluentNav / FluentNavItem / FluentNavCategory *@</code></pre>
+</div>
+</div>
+</section>
+
+<section id="codegen">
+<h2><span class="no">6</span>程式碼產生器：選元件、調參數、複製貼上</h2>
+<p class="lead">選一個元件、調整常用參數，右邊即時產生 Razor 程式碼。面試前用它複習每個元件的參數長相最快。</p>
+<div class="grid2">
+<div class="card">
+<div class="field"><label for="genComp">元件</label>
+<select id="genComp">
+<option value="button">FluentButton 按鈕</option>
+<option value="textfield">FluentTextField 文字框</option>
+<option value="select">FluentSelect 下拉選單</option>
+<option value="switch">FluentSwitch 開關</option>
+<option value="checkbox">FluentCheckbox 核取方塊</option>
+<option value="badge">FluentBadge 徽章</option>
+<option value="card">FluentCard 卡片</option>
+<option value="progress">FluentProgress 進度條</option>
+</select></div>
+<div class="field"><label for="genText">顯示文字 / 標籤</label><input id="genText" value="送出申請"></div>
+<div class="field"><label for="genStyle">外觀 Appearance</label>
+<select id="genStyle"><option>Accent（主要）</option><option>Neutral（一般）</option><option>Lightweight（輕量）</option><option>Stealth（隱形）</option><option>Outline（外框）</option></select></div>
+<div class="switchRow"><button class="sw" id="genDisabled" role="switch" aria-checked="false" aria-label="停用狀態"></button><span>Disabled 停用</span></div>
+<div class="toolbar"><button class="btn primary" id="copyCode">複製程式碼</button><span class="small" id="copyMsg"></span></div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">產生的 Razor 程式碼</h3>
+<pre><code id="genOut"></code></pre>
+<p class="small">提醒：v5 的按鈕外觀改用 <code>ButtonAppearance.Primary</code> 等新列舉，v4 是 <code>Appearance.Accent</code>。寫程式前先確認專案版本。</p>
+</div>
+</div>
+</section>
+
+<section id="compare">
+<h2><span class="no">7</span>三大 Blazor 元件庫比較：面試必問</h2>
+<p class="lead">考試加分技能提到 Blazor，面試官很可能問「你知道哪些元件庫、怎麼選」。三強這樣答：</p>
+<div class="tblWrap card" style="padding:6px">
+<table>
+<tr><th>比較</th><th>FluentUI Blazor（本頁）</th><th>MudBlazor</th><th>Ant Design Blazor</th></tr>
+<tr><td><b>出品</b></td><td>微軟官方</td><td>社群（星數最高，約 10,600+）</td><td>社群，源自 Ant Design 設計</td></tr>
+<tr><td><b>設計語言</b></td><td>Fluent（微軟 365 風）</td><td>Material Design（Google 風）</td><td>Ant Design（企業後台風）</td></tr>
+<tr><td><b>適合</b></td><td>微軟生態、企業內部系統、要跟 Office 長相一致</td><td>快速開發、元件最齊、社群最大</td><td>中後台管理系統、表格表單密集</td></tr>
+<tr><td><b>底層</b></td><td>包裝 Fluent Web Components</td><td>純 Blazor + CSS</td><td>包裝 Ant Design 樣式</td></tr>
+<tr><td><b>一句話</b></td><td>「官方血統、企業門面」</td><td>「社群最紅、什麼都有」</td><td>「後台神器、表格最強」</td></tr>
+</table>
+</div>
+<div class="mnemonic"><b>選型口訣：</b>「要門面選 Fluent、要速度選 Mud、要後台選 Ant」——先看公司生態與設計要求，再看團隊熟悉度，沒有絕對最好。</div>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">什麼時候選 FluentUI</h3>
+<ul class="tight">
+<li>公司是微軟生態（Azure、Microsoft 365、Teams），介面要一致。</li>
+<li>企業內部系統、政府/金融後台，重視無障礙與鍵盤操作。</li>
+<li>想要官方維護、更新節奏有保障。</li>
+</ul></div>
+<div class="card"><h3 style="margin-top:0">什麼時候別選 / 注意事項</h3>
+<ul class="tight">
+<li>要高度客製化品牌視覺：Fluent 風格強烈，改到不像 Fluent 很費工。</li>
+<li>v4→v5 是大遷移（API 改名、主題機制換掉），升級要排工時。</li>
+<li>圖示、表情是獨立套件，忘了裝圖示會空白。</li>
+<li>它不是 ASP.NET Core 內建，版本要自己追。</li>
+</ul></div>
+</div>
+</section>
+
+<section id="interview">
+<h2><span class="no">8</span>面試問答十題：先想再展開</h2>
+<p class="lead">每題先自己默答，再點開對照。答法都用白話，面試官聽得懂最重要。</p>
+<div id="qaList"></div>
+</section>
+
+<section id="quiz">
+<h2><span class="no">9</span>小測驗：12 題驗收</h2>
+<p class="lead">點選答案立即判對錯並附解釋。全部答完看總分，錯的題目回對應章節複習。</p>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<b id="quizScore">尚未作答</b>
+<button class="btn" id="quizReset">重新作答</button>
+</div>
+<div id="quizList"></div>
+</section>
+
+<section id="flash">
+<h2><span class="no">10</span>速記卡：點卡片翻面</h2>
+<p class="lead">通勤、排隊時翻。正面是問題，背面是答案加口訣。</p>
+<div class="grid4" id="flashGrid"></div>
+</section>
+
+<section id="path">
+<h2><span class="no">11</span>學習路線與官方資源</h2>
+<div class="grid2">
+<div class="card">
+<h3 style="margin-top:0">四週上手路線</h3>
+<ul class="tight">
+<li><b>第 1 週：</b>用範本建專案，玩 Button、TextField、Card、Stack，改主題色。</li>
+<li><b>第 2 週：</b>表單全套 + 驗證（EditForm + FluentValidationMessage），做一個申請表。</li>
+<li><b>第 3 週：</b>DataGrid 排序分頁篩選 + Dialog/Toast，做案件清單 CRUD。</li>
+<li><b>第 4 週：</b>NavMenu 版面、深色模式、部署，整理成作品集頁面講給別人聽。</li>
+</ul>
+<div class="mnemonic"><b>口訣：</b>「先零件、再表單、後表格、終成站」。</div>
+</div>
+<div class="card">
+<h3 style="margin-top:0">官方資源（查證來源）</h3>
+<ul class="tight">
+<li><a href="https://github.com/microsoft/fluentui-blazor" target="_blank" rel="noopener">GitHub：microsoft/fluentui-blazor</a>（原始碼、Issue、版本）</li>
+<li><a href="https://www.fluentui-blazor.net" target="_blank" rel="noopener">官方文件與線上示範 fluentui-blazor.net</a>（每個元件可即時試）</li>
+<li><a href="https://www.nuget.org/packages/Microsoft.FluentUI.AspNetCore.Components/4.14.6" target="_blank" rel="noopener">NuGet 套件頁</a>（版本與安裝指令）</li>
+</ul>
+<p class="small">本頁內容依官方 GitHub README 與 NuGet 套件說明整理（2026-12-29 查證）：v5 已發布、v4 停止支援只收安全更新；元件命名以 v4 為主並標註 v5 改名處。正式開發請以官方文件當前版本為準。</p>
+</div>
+</div>
+</section>
+
+<footer>
+FluentUI Blazor 全覽・十一大開源專案展示系列之一。內容為學習整理，元件與商標屬 Microsoft 所有；正式使用請遵循官方授權與文件。
+</footer>
+</div>
+
+<div class="dialogBack" id="dialogBack" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+<div class="dialog">
+<h3 id="dlgTitle" style="margin-top:0">確認送出保證申請？</h3>
+<p>送出後案件將進入審查流程，資料不可再修改。這就是 FluentDialog 的典型用途：重要決定先確認。</p>
+<div class="toolbar" style="justify-content:flex-end">
+<button class="btn" id="dlgCancel">取消</button>
+<button class="btn primary" id="dlgOk">確認送出</button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* 安裝打勾 */
+var installSteps=[
+["1. 裝套件","dotnet add package Microsoft.FluentUI.AspNetCore.Components（圖示 Icons、表情 Emoji 另外裝）"],
+["2. 引命名空間","_Imports.razor 加 @using Microsoft.FluentUI.AspNetCore.Components"],
+["3. 掛樣式","App.razor / index.html 引入元件庫樣式（範本專案已配好；Reboot 為選用基礎樣式）"],
+["4. 註冊服務","Program.cs 加 builder.Services.AddFluentUIComponents();"],
+["5. 放 Provider","MainLayout 放 Toast/Dialog/MessageBar/Tooltip/KeyCode Provider（v5 收成 FluentProviders）"],
+["6. 寫第一顆按鈕","放一顆 FluentButton 跑起來，看得到就是成功"]
+];
+var installDone={};
+function renderInstall(){
+ var html="";
+ installSteps.forEach(function(s,i){
+  html+='<button class="checkItem'+(installDone[i]?" done":"")+'" data-i="'+i+'"><span class="box">'+(installDone[i]?"✓":"")+'</span><span class="txt"><b>'+s[0]+'</b><br><span class="small">'+s[1]+'</span></span></button>';
+ });
+ $("#installChecks").innerHTML=html;
+ var n=installSteps.filter(function(_,i){return installDone[i]}).length;
+ $("#installProgress").textContent="已記住 "+n+" / "+installSteps.length+" 步"+(n===installSteps.length?"，全部完成，口訣再唸一次：裝、引、掛、註、放！":"");
+ $$("#installChecks .checkItem").forEach(function(b){
+  b.addEventListener("click",function(){var i=b.getAttribute("data-i");installDone[i]=!installDone[i];renderInstall();});
+ });
+}
+renderInstall();
+
+/* 元件目錄 */
+var CATS=["全部","版面","導航","按鈕","表單","資料","回饋","彈窗","顯示"];
+var COMPS=[
+["FluentLayout","版面","整站骨架：Header、Body、Footer 區塊排版","骨架先行","<FluentLayout>\n  <FluentHeader>標題</FluentHeader>\n  <FluentBodyContent>@Body</FluentBodyContent>\n</FluentLayout>"],
+["FluentStack","版面","橫排/直排彈性排列，控制間距對齊","排隊站好","<FluentStack Orientation=\"Orientation.Horizontal\" HorizontalGap=\"12\">…</FluentStack>"],
+["FluentGrid","版面","12 欄響應式格線，手機自動堆疊","十二欄分天下","<FluentGrid><FluentGridItem xs=\"12\" md=\"6\">…</FluentGridItem></FluentGrid>"],
+["FluentCard","版面","卡片容器，內容分組的標準外框","一卡一主題","<FluentCard>卡片內容</FluentCard>"],
+["FluentDivider","版面","分隔線，可帶文字","一刀切開","<FluentDivider />"],
+["FluentSplitter","版面","可拖拉調整比例的分割面板","拉一拉變寬窄","<FluentSplitter>左面板 / 右面板</FluentSplitter>"],
+["FluentNavMenu","導航","左側主選單（v5 改名 FluentNav）","後台左手邊","<FluentNavMenu><FluentNavLink Href=\"/\">首頁</FluentNavLink></FluentNavMenu>"],
+["FluentBreadcrumb","導航","麵包屑路徑：首頁 > 案件 > 詳情","走過留痕","<FluentBreadcrumb><FluentBreadcrumbItem Href=\"/\">首頁</FluentBreadcrumbItem></FluentBreadcrumb>"],
+["FluentTabs","導航","頁籤切換同層內容","翻頁不跳頁","<FluentTabs><FluentTab Label=\"總覽\">…</FluentTab></FluentTabs>"],
+["FluentAccordion","導航","摺疊面板，一次展開一塊","手風琴拉開","<FluentAccordion><FluentAccordionItem Heading=\"問題\">答案</FluentAccordionItem></FluentAccordion>"],
+["FluentTreeView","導航","樹狀結構：組織圖、資料夾","大樹分枝","<FluentTreeView Items=\"@nodes\" />"],
+["FluentButton","按鈕","主要按鈕，多種外觀與載入狀態","按了有事","<FluentButton Appearance=\"Appearance.Accent\" OnClick=\"@Submit\">送出</FluentButton>"],
+["FluentAnchor","按鈕","長得像按鈕的連結","連結穿西裝","<FluentAnchor Href=\"/cases\" Appearance=\"Appearance.Accent\">案件</FluentAnchor>"],
+["FluentMenu","按鈕","下拉指令選單","點開一排指令","<FluentMenu><FluentMenuItem>編輯</FluentMenuItem></FluentMenu>"],
+["FluentToolbar","按鈕","工具列：一排操作按鈕","工具排排站","<FluentToolbar>按鈕群</FluentToolbar>"],
+["FluentAppBar","按鈕","應用程式列，圖示導航","手機底欄風","<FluentAppBar>…</FluentAppBar>"],
+["FluentTextField","表單","單行文字輸入，支援標籤與驗證","打字的地方","<FluentTextField @bind-Value=\"name\" Label=\"企業名稱\" />"],
+["FluentTextArea","表單","多行文字輸入","寫長一點","<FluentTextArea @bind-Value=\"note\" Rows=\"4\" />"],
+["FluentNumberField","表單","數字輸入，可上下調整","只能填數字","<FluentNumberField @bind-Value=\"amount\" />"],
+["FluentSearch","表單","搜尋框，帶放大鏡與清除","找東西專用","<FluentSearch @bind-Value=\"keyword\" Placeholder=\"搜尋…\" />"],
+["FluentSelect","表單","下拉選單，綁定選項清單","選一個","<FluentSelect Items=\"@options\" @bind-Value=\"selected\" />"],
+["FluentCombobox","表單","可打字篩選的下拉選單","邊打邊選","<FluentCombobox Items=\"@cities\" @bind-Value=\"city\" />"],
+["FluentAutocomplete","表單","自動完成，多選標籤式輸入","打字跳建議","<FluentAutocomplete TOption=\"string\" @bind-SelectedOptions=\"@tags\" />"],
+["FluentListbox","表單","清單選取框","整排給你選","<FluentListbox Items=\"@options\" />"],
+["FluentCheckbox","表單","核取方塊，可三態","打勾勾","<FluentCheckbox @bind-Value=\"agree\" Label=\"同意條款\" />"],
+["FluentRadioGroup","表單","單選群組","多選一","<FluentRadioGroup @bind-Value=\"type\">…</FluentRadioGroup>"],
+["FluentSwitch","表單","開關切換，立即生效","開或關","<FluentSwitch @bind-Value=\"enabled\" Label=\"啟用\" />"],
+["FluentSlider","表單","滑桿選數值","拉到你要的","<FluentSlider @bind-Value=\"volume\" Min=\"0\" Max=\"100\" />"],
+["FluentDatePicker","表單","日期選擇器，含月曆彈出","點月曆選日子","<FluentDatePicker @bind-Value=\"date\" />"],
+["FluentTimePicker","表單","時間選擇器","選幾點幾分","<FluentTimePicker @bind-Value=\"time\" />"],
+["FluentCalendar","表單","月曆本體，可標記日期","整月一覽","<FluentCalendar @bind-Value=\"date\" />"],
+["FluentRating","表單","星等評分輸入","給幾顆星","<FluentRating @bind-Value=\"score\" />"],
+["FluentInputFile","表單","檔案上傳，支援拖放","丟檔案進來","<FluentInputFile OnFileUploaded=\"@Upload\" />"],
+["FluentDataGrid","資料","資料表格：排序、分頁、虛擬捲動、範本欄","後台心臟","<FluentDataGrid Items=\"@cases\">\n  <PropertyColumn Property=\"@(c => c.Name)\" Sortable=\"true\" />\n</FluentDataGrid>"],
+["FluentPaginator","資料","分頁器，配合 DataGrid","上一頁下一頁","<FluentPaginator State=\"@pagination\" />"],
+["FluentSortableList","資料","拖拉排序清單","拖著換順序","<FluentSortableList Items=\"@items\" />"],
+["FluentDragContainer","資料","跨區拖放，看板式介面","拖到另一欄","<FluentDragContainer>…</FluentDragContainer>"],
+["FluentToast","回饋","右下角通知，不打擾操作（服務呼叫）","吐司跳出來","ToastService.ShowSuccess(\"儲存成功\");"],
+["FluentMessageBar","回饋","頁面內狀態橫條：資訊/成功/警告/錯誤","橫條報狀態","<FluentMessageBar Intent=\"MessageIntent.Warning\">注意</FluentMessageBar>"],
+["FluentProgress","回饋","進度條（v5 名 FluentProgressBar）","跑到幾趴","<FluentProgress Value=\"70\" />"],
+["FluentProgressRing","回饋","環形進度 / 載入轉圈","圈圈轉啊轉","<FluentProgressRing />"],
+["FluentSkeleton","回饋","載入佔位灰塊","先占位置","<FluentSkeleton Width=\"100%\" Height=\"20px\" />"],
+["FluentBadge","回饋","小徽章：狀態、數量標籤","小標籤大訊息","<FluentBadge Appearance=\"Appearance.Accent\">待審</FluentBadge>"],
+["FluentCounterBadge","回饋","數字徽章，包在圖示外","紅點加數字","<FluentCounterBadge Count=\"5\">圖示</FluentCounterBadge>"],
+["FluentDialog","彈窗","對話框，服務開啟、回傳結果","跳窗做決定","var d = await DialogService.ShowDialogAsync<MyDialog>();"],
+["FluentTooltip","彈窗","滑鼠停留提示文字","停一下看說明","<FluentTooltip Anchor=\"btn1\">說明文字</FluentTooltip>"],
+["FluentPopover","彈窗","浮出小面板，內容比 Tooltip 豐富","浮起來的卡","<FluentPopover>內容</FluentPopover>"],
+["FluentOverlay","彈窗","全屏遮罩，鎖定操作","罩住全場","<FluentOverlay Visible=\"@busy\" />"],
+["FluentWizard","彈窗","多步驟精靈：上一步/下一步","一步一步來","<FluentWizard><FluentWizardStep>第一步</FluentWizardStep></FluentWizard>"],
+["FluentPersona","顯示","人物頭像+姓名+職稱","人臉名牌","<FluentPersona Name=\"王小明\" Initials=\"王\" />"],
+["FluentIcon","顯示","Fluent 圖示（需 Icons 套件）","圖示千百種","<FluentIcon Value=\"@(Icons.Regular.Size24.Save)\" />"],
+["FluentEmoji","顯示","表情符號圖（需 Emoji 套件）","表情包官方版","<FluentEmoji Value=\"@emoji\" />"],
+["FluentHighlighter","顯示","搜尋關鍵字高亮標記","螢光筆畫重點","<FluentHighlighter Text=\"@text\" HighlightedText=\"@keyword\" />"],
+["FluentDesignTheme","顯示","主題設定：深淺模式、品牌色（v5 改 CSS 變數）","全站換裝師","<FluentDesignTheme Mode=\"DesignThemeModes.Dark\" />"],
+["FluentKeyCode","顯示","鍵盤快捷鍵監聽","按鍵觸發","<FluentKeyCode OnKeyDown=\"@OnKey\" />"],
+["FluentOverflow","顯示","空間不足時自動收進「更多」選單","擠不下收起來","<FluentOverflow>工具列項目</FluentOverflow>"],
+["FluentProfileMenu","顯示","右上角個人選單：頭像+登出","我的帳號","<FluentProfileMenu Initials=\"BB\" FullName=\"BB\" />"],
+["FluentLabel","顯示","表單標籤，必填星號","欄位名牌","<FluentLabel Required=\"true\">企業名稱</FluentLabel>"],
+["FluentValidationMessage","表單","Fluent 風格驗證訊息，配 EditForm","紅字提醒","<FluentValidationMessage For=\"@(() => model.Name)\" />"]
+];
+var curCat="全部";
+function renderCats(){
+ $("#catBar").innerHTML=CATS.map(function(c){
+  return '<button class="catBtn'+(c===curCat?" on":"")+'" data-cat="'+c+'">'+c+'</button>';
+ }).join("");
+ $$("#catBar .catBtn").forEach(function(b){
+  b.addEventListener("click",function(){curCat=b.getAttribute("data-cat");renderCats();renderComps();});
+ });
+}
+function renderComps(){
+ var q=$("#compSearch").value.trim().toLowerCase();
+ var list=COMPS.filter(function(c){
+  if(curCat!=="全部"&&c[1]!==curCat)return false;
+  if(!q)return true;
+  return (c[0]+" "+c[1]+" "+c[2]+" "+c[3]).toLowerCase().indexOf(q)>=0;
+ });
+ $("#compCount").textContent="顯示 "+list.length+" / "+COMPS.length+" 個元件";
+ $("#compEmpty").style.display=list.length?"none":"block";
+ $("#compGrid").innerHTML=list.map(function(c){
+  return '<article class="comp"><span class="cat">'+c[1]+'</span><h3>'+c[0]+'</h3><p>'+c[2]+'</p><div class="kou">口訣：<b>'+c[3]+'</b></div><details><summary>看程式碼</summary><pre><code>'+esc(c[4])+'</code></pre></details></article>';
+ }).join("");
+}
+$("#compSearch").addEventListener("input",renderComps);
+renderCats();renderComps();
+
+/* Toast */
+var toastTimer=null;
+function showToast(msg){
+ var t=$("#toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3400);
+}
+function toggleSwitch(el){var on=el.getAttribute("aria-checked")==="true";el.setAttribute("aria-checked",String(!on));return !on;}
+
+/* 主題示範 */
+var theme={color:"#0f6cbd",dark:false,radius:10};
+function applyTheme(){
+ var card=$("#previewCard");
+ card.style.setProperty("--pvBrand",theme.color);
+ card.style.setProperty("--pvRadius",theme.radius+"px");
+ card.style.setProperty("--pvBg",theme.dark?"#1b2a42":"#ffffff");
+ card.style.setProperty("--pvInk",theme.dark?"#eaf1fb":"#17233b");
+ $("#pvBadge").style.background=theme.color;
+ $("#radiusVal").textContent=theme.radius;
+ $("#themeCode").textContent=
+  "<FluentDesignTheme Mode=\""+(theme.dark?"DesignThemeModes.Dark":"DesignThemeModes.Light")+"\"\n"+
+  "                   CustomColor=\""+theme.color+"\" />\n"+
+  "<FluentCard>\n  <FluentButton Appearance=\"Appearance.Accent\">\n    主要按鈕\n  </FluentButton>\n</FluentCard>\n"+
+  "/* v5：改用 CSS 變數 --colorBrandBackground 等 Design Tokens */";
+}
+$$("#swatches .swatch").forEach(function(b){
+ b.addEventListener("click",function(){
+  $$("#swatches .swatch").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");theme.color=b.getAttribute("data-color");applyTheme();
+ });
+});
+$("#darkSw").addEventListener("click",function(){theme.dark=toggleSwitch(this);applyTheme();});
+$("#radiusRange").addEventListener("input",function(){theme.radius=+this.value;applyTheme();});
+$("#pvBtn").addEventListener("click",function(){showToast("FluentButton 被按下了：OnClick 接 C# 方法，就是這麼簡單。");});
+applyTheme();
+
+/* 表單示範 */
+var rating=0;
+function renderStars(){
+ var html="";
+ for(var i=1;i<=5;i++)html+='<button type="button" data-v="'+i+'" class="'+(i<=rating?"on":"")+'" aria-label="'+i+' 顆星">★</button>';
+ $("#stars").innerHTML=html;
+ $$("#stars button").forEach(function(b){b.addEventListener("click",function(){rating=+b.getAttribute("data-v");renderStars();});});
+}
+renderStars();
+$("#fUrgent").addEventListener("click",function(){toggleSwitch(this);});
+$("#demoForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("#fName").value.trim(),type=$("#fType").value,amt=$("#fAmt").value;
+ var ok=true;
+ $("#eName").textContent=name?"":"企業名稱必填（FluentValidationMessage 會這樣顯示）";if(!name)ok=false;
+ $("#eType").textContent=type?"":"請選擇保證種類";if(!type)ok=false;
+ $("#eAmt").textContent=(amt&&+amt<=0)?"金額必須大於 0":"";if(amt&&+amt<=0)ok=false;
+ if(!ok){$("#formResult").innerHTML='<div class="msgbar err2">✕ 表單驗證未通過，請修正紅字欄位。</div>';return;}
+ var urgent=$("#fUrgent").getAttribute("aria-checked")==="true";
+ $("#formResult").innerHTML='<div class="msgbar ok">✓ 申請已送出：'+esc(name)+'／'+esc(type)+(amt?"／"+esc(amt)+" 萬元":"")+(urgent?"／急件":"")+(rating?"／滿意度 "+rating+" 星":"")+'</div>';
+ showToast("申請送出成功（FluentToast 通知）");
+});
+$("#formReset").addEventListener("click",function(){
+ $("#demoForm").reset();rating=0;renderStars();
+ $("#fUrgent").setAttribute("aria-checked","false");
+ ["eName","eType","eAmt"].forEach(function(id){$("#"+id).textContent=""});
+ $("#formResult").innerHTML="";
+});
+
+/* DataGrid 示範 */
+var cases=[
+{id:"S115001",name:"三峽精密工業",type:"一般貸款",amt:800,status:"審查中"},
+{id:"S115002",name:"樹林食品加工",type:"青年創業",amt:300,status:"已核准"},
+{id:"S115003",name:"鶯歌陶瓷工藝",type:"火鳳凰婦女",amt:150,status:"補件中"},
+{id:"S115004",name:"土城電子材料",type:"批次保證",amt:2000,status:"已核准"},
+{id:"S115005",name:"板橋物流倉儲",type:"一般貸款",amt:1200,status:"審查中"},
+{id:"S115006",name:"新莊金屬加工",type:"一般貸款",amt:650,status:"已駁回"},
+{id:"S115007",name:"中和生技研發",type:"青年創業",amt:500,status:"審查中"},
+{id:"S115008",name:"永和印刷包裝",type:"批次保證",amt:900,status:"已核准"},
+{id:"S115009",name:"三重機械零件",type:"一般貸款",amt:1500,status:"補件中"},
+{id:"S115010",name:"蘆洲紡織成衣",type:"火鳳凰婦女",amt:200,status:"審查中"},
+{id:"S115011",name:"汐止資訊服務",type:"青年創業",amt:400,status:"已核准"},
+{id:"S115012",name:"淡水觀光旅宿",type:"一般貸款",amt:1000,status:"審查中"},
+{id:"S115013",name:"林口倉儲設備",type:"批次保證",amt:1750,status:"已核准"},
+{id:"S115014",name:"泰山塑膠射出",type:"一般貸款",amt:550,status:"補件中"},
+{id:"S115015",name:"五股螺絲製造",type:"一般貸款",amt:720,status:"審查中"},
+{id:"S115016",name:"八里環保回收",type:"青年創業",amt:350,status:"已核准"}
+];
+var grid={q:"",sortKey:"id",dir:1,page:1,size:8};
+function renderGrid(){
+ var rows=cases.filter(function(c){
+  return !grid.q||(c.id+c.name+c.type+c.status).indexOf(grid.q)>=0;
+ });
+ rows.sort(function(a,b){
+  var x=a[grid.sortKey],y=b[grid.sortKey];
+  return (x<y?-1:x>y?1:0)*grid.dir;
+ });
+ var pages=Math.max(1,Math.ceil(rows.length/grid.size));
+ if(grid.page>pages)grid.page=pages;
+ var start=(grid.page-1)*grid.size;
+ var pageRows=rows.slice(start,start+grid.size);
+ $("#gridBody").innerHTML=pageRows.map(function(c){
+  var color=c.status==="已核准"?"#107c41":c.status==="已駁回"?"#c50f1f":c.status==="補件中"?"#b45309":"#0f6cbd";
+  return "<tr><td>"+c.id+"</td><td><b>"+c.name+"</b></td><td>"+c.type+"</td><td>"+c.amt.toLocaleString()+"</td><td><span class=\"badgeDemo\" style=\"background:"+color+"\">"+c.status+"</span></td></tr>";
+ }).join("")||'<tr><td colspan="5">查無符合案件</td></tr>';
+ $("#pgInfo").textContent="第 "+grid.page+" / "+pages+" 頁・共 "+rows.length+" 筆";
+ $("#pgPrev").disabled=grid.page<=1;
+ $("#pgNext").disabled=grid.page>=pages;
+}
+$("#gridSearch").addEventListener("input",function(){grid.q=this.value.trim();grid.page=1;renderGrid();});
+$("#gridPageSize").addEventListener("change",function(){grid.size=+this.value;grid.page=1;renderGrid();});
+$$("#gridTable [data-sort]").forEach(function(b){
+ b.addEventListener("click",function(){
+  var k=b.getAttribute("data-sort");
+  if(grid.sortKey===k)grid.dir*=-1;else{grid.sortKey=k;grid.dir=1;}
+  renderGrid();
+ });
+});
+$("#pgPrev").addEventListener("click",function(){grid.page--;renderGrid();});
+$("#pgNext").addEventListener("click",function(){grid.page++;renderGrid();});
+renderGrid();
+
+/* Dialog / Toast / MessageBar */
+$("#openDialog").addEventListener("click",function(){$("#dialogBack").classList.add("show");});
+$("#dlgCancel").addEventListener("click",function(){$("#dialogBack").classList.remove("show");showToast("已取消（Dialog 回傳取消結果）");});
+$("#dlgOk").addEventListener("click",function(){$("#dialogBack").classList.remove("show");showToast("案件已送出審查（Dialog 回傳確認結果）");});
+$("#dialogBack").addEventListener("click",function(e){if(e.target===this)this.classList.remove("show");});
+$("#showToast").addEventListener("click",function(){showToast("儲存成功：這是 FluentToast，不打擾你繼續操作。");});
+var msgTypes=[["info","ℹ 資訊：系統將於今晚 22:00 維護。"],["ok","✓ 成功：案件資料已更新。"],["warn","⚠ 警告：保證額度即將用罄，請留意。"],["err2","✕ 錯誤：連線逾時，請稍後再試。"]];
+var msgIdx=0;
+$("#showMsg").addEventListener("click",function(){
+ var m=msgTypes[msgIdx%msgTypes.length];msgIdx++;
+ $("#msgArea").innerHTML='<div class="msgbar '+m[0]+'">'+m[1]+'</div>';
+});
+
+/* Tabs / Tree */
+$$(".tabs button").forEach(function(b){
+ b.addEventListener("click",function(){
+  $$(".tabs button").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");
+  ["t1","t2","t3"].forEach(function(id){$("#"+id).hidden=id!==b.getAttribute("data-tab");});
+ });
+});
+$$("[data-tree]").forEach(function(b){
+ b.addEventListener("click",function(){$("#treeInfo").textContent=b.getAttribute("data-tree");});
+});
+
+/* Progress / Skeleton */
+function stageOf(v){return v<25?"階段：資料受理":v<55?"階段：徵信查詢中":v<85?"階段：審查委員會":v<100?"階段：核准通知":"階段：已完成 ✓";}
+$("#progRange").addEventListener("input",function(){
+ var v=+this.value;
+ $("#progBar").style.width=v+"%";
+ $("#progVal").textContent=v+"%";
+ $("#progStage").textContent=stageOf(v);
+ $("#ringTxt").textContent=v+"%";
+ $("#ringArc").style.strokeDashoffset=String(213.6*(1-v/100));
+});
+$("#skeletonBtn").addEventListener("click",function(){
+ var area=$("#skeletonArea");
+ area.innerHTML='<div style="display:grid;gap:8px;margin-top:10px"><div class="progress" style="height:18px"><i style="width:70%;background:var(--line)"></i></div><div class="progress" style="height:18px"><i style="width:45%;background:var(--line)"></i></div><div class="progress" style="height:18px"><i style="width:85%;background:var(--line)"></i></div></div><p class="small">FluentSkeleton 載入中…</p>';
+ setTimeout(function(){
+  area.innerHTML='<div class="persona"><div class="avatar">審</div><div><b>審查結果已載入</b><br><span class="small">Skeleton 的作用：先給骨架，減少等待焦慮。</span></div></div>';
+ },1400);
+});
+
+/* Nav 示範 */
+var navItems=[["儀表板",0],["保證業務",1],["　案件管理",0],["　額度查詢",0],["　批次保證",0],["報表中心",0],["系統設定",0]];
+function renderNav(active){
+ $("#navDemo").innerHTML=navItems.map(function(it,i){
+  var head=it[1]===1;
+  var style="display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:10px 14px;margin:2px 0;min-height:42px;"+
+   (head?"background:transparent;font-weight:800;color:var(--muted)":
+    i===active?"background:var(--brand);color:#fff;font-weight:700":"background:transparent;color:var(--ink)");
+  return '<button data-nav="'+i+'" style="'+style+'">'+(head?"▾ ":"")+it[0]+'</button>';
+ }).join("");
+ $$("#navDemo [data-nav]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var i=+b.getAttribute("data-nav");
+   if(navItems[i][1]===1)return;
+   renderNav(i);
+   $("#navInfo").textContent="目前頁："+navItems[i][0].trim();
+  });
+ });
+}
+renderNav(0);
+
+/* 程式碼產生器 */
+var genDisabled=false;
+function genCode(){
+ var comp=$("#genComp").value,text=$("#genText").value||"文字";
+ var style=$("#genStyle").value.split("（")[0];
+ var dis=genDisabled?' Disabled="true"':"";
+ var map={
+  button:'<FluentButton Appearance="Appearance.'+style+'"'+dis+'\n              OnClick="@HandleClick">\n    '+text+'\n</FluentButton>',
+  textfield:'<FluentTextField @bind-Value="value"\n                 Label="'+text+'"'+dis+' />',
+  select:'<FluentSelect Items="@options"\n              @bind-Value="selected"\n              Label="'+text+'"'+dis+' />',
+  switch:'<FluentSwitch @bind-Value="enabled"\n              Label="'+text+'"'+dis+' />',
+  checkbox:'<FluentCheckbox @bind-Value="isChecked"\n                Label="'+text+'"'+dis+' />',
+  badge:'<FluentBadge Appearance="Appearance.'+style+'"'+dis+'>\n    '+text+'\n</FluentBadge>',
+  card:'<FluentCard'+dis+'>\n    <h3>'+text+'</h3>\n    <p>卡片內容放這裡</p>\n</FluentCard>',
+  progress:'<FluentProgress Value="70"'+dis+' />\n<p>'+text+'：70%</p>'
+ };
+ $("#genOut").textContent=map[comp];
+}
+["genComp","genText","genStyle"].forEach(function(id){
+ $("#"+id).addEventListener("input",genCode);
+ $("#"+id).addEventListener("change",genCode);
+});
+$("#genDisabled").addEventListener("click",function(){genDisabled=toggleSwitch(this);genCode();});
+$("#copyCode").addEventListener("click",function(){
+ var txt=$("#genOut").textContent;
+ function done(){$("#copyMsg").textContent="已複製 ✓";showToast("程式碼已複製，貼進 .razor 就能用。");}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(txt).then(done,function(){$("#copyMsg").textContent="複製失敗，請手動選取";});
+ }else{$("#copyMsg").textContent="請手動選取程式碼複製";}
+});
+genCode();
+
+/* 面試問答 */
+var QA=[
+["FluentUI Blazor 是什麼？跟 Blazor 本身差在哪？","Blazor 是微軟用 C# 寫前端的框架；FluentUI Blazor 是微軟官方的元件庫，提供現成的按鈕、表格、選單等零件，外觀是 Fluent 設計。框架管運作，元件庫管長相與互動。"],
+["安裝要做哪些事？","裝 NuGet 套件、_Imports 引命名空間、掛樣式、Program.cs 註冊 AddFluentUIComponents、MainLayout 放 Provider。口訣：裝、引、掛、註、放。或直接用官方範本 fluentblazor 一鍵建專案。"],
+["為什麼 Dialog 按了沒反應？","八成是忘了放 FluentDialogProvider。服務型元件（Dialog/Toast/MessageBar/Tooltip）需要在主版面放 Provider 才有地方渲染；v5 收成一個 FluentProviders。"],
+["DataGrid 怎麼排序分頁？","FluentDataGrid 綁 Items，PropertyColumn 加 Sortable；分頁用 PaginationState + FluentPaginator。大資料量可用虛擬捲動或伺服器端查詢，避免一次全載。"],
+["主題與深色模式怎麼做？","v4 用 FluentDesignTheme 設定 Mode 與 CustomColor；v5 改走 CSS 變數（Design Tokens）與 data-theme。核心概念一樣：改設計變數，全站元件一起換。"],
+["跟 MudBlazor、Ant Design Blazor 怎麼選？","要微軟生態一致選 Fluent；要社群最大、元件最齊選 MudBlazor；後台表格密集選 Ant Design。先看公司生態與設計要求，沒有絕對最好。"],
+["圖示怎麼用？","圖示是獨立套件 Microsoft.FluentUI.AspNetCore.Components.Icons，裝好後用 FluentIcon 搭配 Icons.Regular.Size24.Save 這類強型別參照，表情 Emoji 也是獨立套件。"],
+["表單驗證怎麼做？","用 Blazor 的 EditForm + DataAnnotations，訊息顯示換成 FluentValidationMessage / FluentValidationSummary，樣式跟其他元件一致。"],
+["v4 升 v5 要注意什麼？","v5 是大遷移不是小更新：主題機制換成 CSS 變數、導覽元件改名（NavMenu→Nav）、Toast/MessageBar 服務移除、按鈕外觀列舉改名。要照官方 MigrationV5 指南排工時。"],
+["它是 ASP.NET Core 官方的一部分嗎？","不是。官方文件明說它是微軟開源專案，但不屬於 ASP.NET Core、不隨 .NET 更新綁定，版本要自己追蹤。這題答對顯示你真的讀過文件。"]
+];
+$("#qaList").innerHTML=QA.map(function(q,i){
+ return '<details class="acc"><summary>Q'+(i+1)+'．'+q[0]+'</summary><div>'+q[1]+'</div></details>';
+}).join("");
+
+/* 測驗 */
+var QUIZ=[
+["FluentUI Blazor 的出品者是？",["社群志工","微軟官方","Google","螞蟻金服"],1,"microsoft/fluentui-blazor 是微軟官方維護的開源專案。"],
+["安裝後 Program.cs 要註冊什麼？",["AddFluentUIComponents()","AddBootstrap()","UseFluent()","MapFluent()"],0,"builder.Services.AddFluentUIComponents(); 是註冊入口。"],
+["Dialog 按了沒反應，最常見原因？",["瀏覽器太舊","忘了放 FluentDialogProvider","CSS 沒壓縮","C# 版本太低"],1,"服務型元件必須在主版面放 Provider 才會渲染。"],
+["企業後台案件清單最適合哪個元件？",["FluentEmoji","FluentDataGrid","FluentCalendar","FluentRating"],1,"DataGrid 提供排序、分頁、範本欄，是後台心臟。"],
+["Fluent 圖示需要什麼？",["不用裝，內建全部","另外裝 Icons 套件","自己畫 SVG","買授權"],1,"Icons 與 Emoji 都是獨立 NuGet 套件。"],
+["v5 對 Provider 的改變是？",["全部取消","收成一個 FluentProviders","改放每個頁面","改用 JavaScript"],1,"v5 用單一 FluentProviders 取代多個 Provider。"],
+["哪個不是 FluentUI 的設計特色？",["Design Tokens 主題變數","深色模式","無障礙鍵盤操作","Material Design 波紋"],3,"Material 是 MudBlazor 的設計語言，Fluent 是微軟設計。"],
+["Toast 跟 Dialog 的差別？",["沒差別","Toast 不打擾通知、Dialog 要做決定","Toast 比較大","Dialog 不能關"],1,"口訣：大事彈窗、小事吐司。"],
+["官方範本建立專案的指令是？",["dotnet new fluentblazor","dotnet new mvc","npm create fluent","dotnet new console"],0,"先裝 Templates 套件，再 dotnet new fluentblazor。"],
+["FluentDesignTheme 在 v5 的命運？",["功能更強","被 CSS 變數主題機制取代","改名 FluentTheme2","變成付費"],1,"v5 主題走 CSS custom properties（Design Tokens）。"],
+["關於它與 ASP.NET Core 的關係，正確的是？",["內建於 ASP.NET Core","微軟開源但非 ASP.NET Core 官方部分","第三方公司產品","已停止維護"],1,"官方文件明說不是 ASP.NET Core 的一部分。"],
+["v4 目前的支援狀態？",["主力開發中","停止支援，只收安全更新，建議升 v5","剛發布","只支援 .NET 6"],1,"NuGet 說明：v4 不再支援，新專案用 v5。"]
+];
+var answered={};
+function renderQuiz(){
+ $("#quizList").innerHTML=QUIZ.map(function(q,qi){
+  var opts=q[1].map(function(o,oi){
+   var cls="opt";
+   if(answered[qi]!==undefined){
+    if(oi===q[2])cls+=" correct";
+    else if(oi===answered[qi])cls+=" wrong";
+   }
+   return '<button class="'+cls+'" data-q="'+qi+'" data-o="'+oi+'">'+String.fromCharCode(65+oi)+"．"+o+'</button>';
+  }).join("");
+  var exp=answered[qi]!==undefined?'<div class="explain show">'+(answered[qi]===q[2]?"✓ 答對！":"✕ 答錯。")+q[3]+'</div>':"";
+  return '<div class="quizQ"><h3>第 '+(qi+1)+' 題．'+q[0]+'</h3>'+opts+exp+'</div>';
+ }).join("");
+ $$("#quizList .opt").forEach(function(b){
+  b.addEventListener("click",function(){
+   var qi=+b.getAttribute("data-q");
+   if(answered[qi]!==undefined)return;
+   answered[qi]=+b.getAttribute("data-o");
+   renderQuiz();
+  });
+ });
+ var done=Object.keys(answered).length;
+ var right=Object.keys(answered).filter(function(k){return answered[k]===QUIZ[k][2]}).length;
+ $("#quizScore").textContent=done===0?"尚未作答":
+  done<QUIZ.length?"已答 "+done+" / "+QUIZ.length+" 題，答對 "+right+" 題":
+  "完成！總分 "+right+" / "+QUIZ.length+(right===QUIZ.length?"，全對，面試穩了！":right>=9?"，很強，錯題看解釋複習。":"，回上面章節再看一次，加油。");
+}
+$("#quizReset").addEventListener("click",function(){answered={};renderQuiz();});
+renderQuiz();
+
+/* 速記卡 */
+var FLASH=[
+["安裝五步口訣？","裝套件、引命名、掛樣式、註冊服務、放 Provider"],
+["Dialog 沒反應？","忘了放 FluentDialogProvider（v5：FluentProviders）"],
+["八大分類總綱？","版面導航按鈕表，資料回饋彈窗顯"],
+["三大元件庫選型？","門面 Fluent、速度 Mud、後台 Ant"],
+["圖示怎麼來？","另外裝 Icons 套件，FluentIcon + Icons.Regular.Size24.*"],
+["回饋三兄弟？","大事彈窗 Dialog、小事吐司 Toast、狀態橫條 MessageBar"],
+["v5 最大變化？","主題改 CSS 變數、Nav 改名、Provider 合一、Toast 服務移除"],
+["它屬於 ASP.NET Core？","不是，微軟開源但獨立更新"]
+];
+$("#flashGrid").innerHTML=FLASH.map(function(f){
+ return '<div class="flash" tabindex="0" role="button" aria-label="速記卡：'+f[0]+'"><div class="flashInner"><div class="flashFace flashFront">'+f[0]+'<small style="font-size:13px;font-weight:500;margin-top:8px">點我翻面</small></div><div class="flashFace flashBack">'+f[1]+'</div></div></div>';
+}).join("");
+$$(".flash").forEach(function(c){
+ function flip(){c.classList.toggle("flipped");}
+ c.addEventListener("click",flip);
+ c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+});
+</script>
+</body>
+</html>
